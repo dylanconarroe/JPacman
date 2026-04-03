@@ -31,8 +31,7 @@ class OccupantTest {
      */
     @Test
     void noStartSquare() {
-        // Remove the following placeholder:
-        assertThat(unit).isNotNull();
+        assertThat(unit.hasSquare()).isFalse();
     }
 
     /**
@@ -41,8 +40,12 @@ class OccupantTest {
      */
     @Test
     void testOccupy() {
-        // Remove the following placeholder:
-        assertThat(unit).isNotNull();
+        BasicSquare square = new BasicSquare();
+        unit.occupy(square);
+
+        assertThat(unit.hasSquare()).isTrue();
+        assertThat(unit.getSquare()).isEqualTo(square);
+        assertThat(square.getOccupants()).contains(unit);
     }
 
     /**
@@ -51,7 +54,26 @@ class OccupantTest {
      */
     @Test
     void testReoccupy() {
-        // Remove the following placeholder:
-        assertThat(unit).isNotNull();
+        BasicSquare square = new BasicSquare();
+        BasicSquare otherSquare = new BasicSquare();
+        unit.occupy(square);
+        unit.occupy(otherSquare);
+
+        assertThat(unit.hasSquare()).isTrue();
+        assertThat(unit.getSquare()).isEqualTo(otherSquare);
+        assertThat(square.getOccupants()).doesNotContain(unit);
+        assertThat(otherSquare.getOccupants()).contains(unit);
+    }
+
+    @Test
+    void testLeaveSquare() {
+        BasicSquare square = new BasicSquare();
+        unit.occupy(square);
+        assertThat(unit.hasSquare()).isTrue();
+
+        unit.leaveSquare();
+        assertThat(unit.hasSquare()).isFalse();
+        assertThat(square.getOccupants()).doesNotContain(unit);
     }
 }
+

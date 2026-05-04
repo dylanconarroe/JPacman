@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.tudelft.jpacman.board.OccupantTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-04-08T19:22:19" hostname="MSI" time="0.041">
+  <properties/>
+  <testcase name="testLeaveSquare()" classname="nl.tudelft.jpacman.board.OccupantTest" time="0.031"/>
+  <testcase name="noStartSquare()" classname="nl.tudelft.jpacman.board.OccupantTest" time="0.001"/>
+  <testcase name="testReoccupy()" classname="nl.tudelft.jpacman.board.OccupantTest" time="0.004"/>
+  <testcase name="testOccupy()" classname="nl.tudelft.jpacman.board.OccupantTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
